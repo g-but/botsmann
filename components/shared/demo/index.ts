@@ -28,7 +28,7 @@ export { DemoIntake } from './DemoIntake';
 export { DemoChat } from './DemoChat';
 export { DemoFileUpload } from './DemoFileUpload';
 export { DemoContextPanel } from './DemoContextPanel';
-export { DemoMessage, DemoDisclaimer } from './DemoMessage';
+export { DemoDisclaimer } from './DemoMessage';
 
 // State management hook
 export { useDemoState } from './useDemoState';
