@@ -2,6 +2,9 @@
 
 import { DictationField, type DictationFieldProps } from '@bitbaum/chatkit/react';
 
+/** Botsmann's dictation server leg (app/api/transcribe), shared by every microphone. */
+export const VOICE = { transcribeUrl: '/api/transcribe' } as const;
+
 /**
  * Every place a person types prose in botsmann (descriptions, prompts,
  * messages, notes, titles) is chatkit's DictationField, through this one
@@ -10,7 +13,7 @@ import { DictationField, type DictationFieldProps } from '@bitbaum/chatkit/react
  * than wrapping the field in a <label>.
  */
 export function TextBox(props: DictationFieldProps) {
-  return <DictationField {...props} />;
+  return <DictationField voice={VOICE} {...props} />;
 }
 
 export type TextBoxProps = DictationFieldProps;

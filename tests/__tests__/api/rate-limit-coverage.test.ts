@@ -12,8 +12,8 @@ import { join } from 'path';
 
 const API_DIR = join(process.cwd(), 'app', 'api');
 
-/** Routes that call an LLM provider and therefore cost money per request. */
-const LLM_IMPORT = /from '@\/lib\/llm-client'/;
+/** Routes that call an LLM or speech provider and therefore cost money per request. */
+const LLM_IMPORT = /from '@\/lib\/llm-client'|\btranscribe\(/;
 
 /** Routes deliberately exempt, each with the reason it is safe. */
 const EXEMPT: Record<string, string> = {
