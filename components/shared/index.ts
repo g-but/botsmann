@@ -22,7 +22,6 @@ export {
   DemoChat,
   DemoFileUpload,
   DemoContextPanel,
-  DemoMessage,
   DemoDisclaimer,
   useDemoState,
 } from './demo';

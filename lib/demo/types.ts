@@ -56,6 +56,7 @@ export interface ChatMessage {
   timestamp: Date;
   sources?: ChatSource[];
   isStreaming?: boolean;
+  failed?: boolean;
 }
 
 export interface ChatSource {

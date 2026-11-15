@@ -239,6 +239,7 @@ export function useDemoState(botSlug: string): UseDemoStateReturn {
                   content:
                     "I'm sorry, I encountered an error processing your request. Please try again.",
                   isStreaming: false,
+                  failed: true,
                 }
               : m,
           ),
