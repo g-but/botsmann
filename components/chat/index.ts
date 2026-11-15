@@ -10,3 +10,4 @@ export { ModelIndicator } from './ModelIndicator';
 export { ModelSelector } from './ModelSelector';
 export { PrivacyTierInfo } from './PrivacyTierInfo';
 export { ChatAuthCTA } from './ChatAuthCTA';
+export { EmbeddedChat, type EmbeddedChatMessage, type ChatSourceItem } from './EmbeddedChat';

@@ -1,7 +1,7 @@
 'use client';
 
 import { ConversationList } from '@/components/conversations';
-import { ChatMessageList } from './ChatMessageList';
+import { EmbeddedChat, type EmbeddedChatMessage } from '@/components/chat/EmbeddedChat';
 import { useDocumentChat } from '@/hooks/useDocumentChat';
 import type { Document } from '@/types/document';
 
@@ -18,16 +18,23 @@ export const DocumentChatPanel = ({
 }: DocumentChatPanelProps) => {
   const {
     chatMessages,
-    chatInput,
-    setChatInput,
     chatLoading,
-    chatEndRef,
     activeConversationId,
     conversationRefreshTrigger,
     handleChat,
     handleSelectConversation,
     handleNewConversation,
   } = useDocumentChat({ selectedDocId });
+
+  const turns: EmbeddedChatMessage[] = chatMessages.map((msg, i) => ({
+    id: msg.id ?? `turn-${i}`,
+    role: msg.role,
+    content: msg.content,
+    sources: msg.sources?.map((source) => ({
+      label: source.document_name,
+      detail: source.preview || undefined,
+    })),
+  }));
 
   return (
     <>
@@ -72,33 +79,23 @@ export const DocumentChatPanel = ({
             </div>
           </div>
         ) : (
-          <>
-            <ChatMessageList
-              messages={chatMessages}
-              loading={chatLoading}
-              selectedDocId={selectedDocId}
-              chatEndRef={chatEndRef}
-            />
-
-            {/* Chat Input */}
-            <form onSubmit={handleChat} className="flex gap-2">
-              <input
-                type="text"
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask a question..."
-                disabled={chatLoading}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-action disabled:opacity-50"
-              />
-              <button
-                type="submit"
-                disabled={chatLoading || !chatInput.trim()}
-                className="px-4 py-2 bg-action text-white rounded-lg hover:bg-action-hover disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Send
-              </button>
-            </form>
-          </>
+          <EmbeddedChat
+            className="h-[480px]"
+            messages={turns}
+            onSend={(text) => void handleChat(text)}
+            sending={chatLoading}
+            placeholder="Ask a question..."
+            empty={
+              <div className="text-center text-gray-500 py-8">
+                <p>Ask a question about your documents</p>
+                <p className="text-sm mt-1">
+                  {selectedDocId
+                    ? 'Searching in selected document only'
+                    : 'Searching across all your documents'}
+                </p>
+              </div>
+            }
+          />
         )}
       </div>
     </>
