@@ -8,6 +8,7 @@
  */
 
 import { useEffect } from 'react';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface StepBasicInfoProps {
   title: string;
@@ -60,15 +61,16 @@ export function StepBasicInfo({ title, slug, description, onChange, errors }: St
 
       {/* Title */}
       <div>
-        <label htmlFor="title" className="block text-sm font-medium text-gray-700">
-          Bot Name <span className="text-red-500">*</span>
-        </label>
-        <input
-          type="text"
+        <TextBox
+          label={
+            <>
+              Bot Name <span className="text-red-500">*</span>
+            </>
+          }
+          multiline={false}
           id="title"
           value={title}
-          onChange={(e) => {
-            const newTitle = e.target.value;
+          onValueChange={(newTitle) => {
             onChange({
               title: newTitle,
               // Auto-update slug if it was auto-generated
@@ -76,10 +78,10 @@ export function StepBasicInfo({ title, slug, description, onChange, errors }: St
             });
           }}
           placeholder="e.g., HR Strategy Advisor"
-          className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
           maxLength={100}
+          required
+          hint={`${title.length}/100 characters`}
         />
-        <p className="mt-1 text-xs text-gray-500">{title.length}/100 characters</p>
       </div>
 
       {/* Slug */}
@@ -106,19 +108,16 @@ export function StepBasicInfo({ title, slug, description, onChange, errors }: St
 
       {/* Description */}
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700">
-          Description
-        </label>
-        <textarea
+        <TextBox
+          label="Description"
           id="description"
           value={description}
-          onChange={(e) => onChange({ description: e.target.value })}
+          onValueChange={(next) => onChange({ description: next })}
           placeholder="A brief description of what your bot does and who it's for..."
           rows={3}
-          className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
           maxLength={500}
+          hint={`${description.length}/500 characters`}
         />
-        <p className="mt-1 text-xs text-gray-500">{description.length}/500 characters</p>
       </div>
     </div>
   );

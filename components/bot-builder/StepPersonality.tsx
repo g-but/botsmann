@@ -9,6 +9,7 @@
 
 import type { BotAccentColor } from '@/types/bot';
 import { ACCENT_COLOR_OPTIONS } from '@/lib/config/colors';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface StepPersonalityProps {
   emoji: string;
@@ -165,9 +166,9 @@ export function StepPersonality({
       {/* System Prompt */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label htmlFor="systemPrompt" className="block text-sm font-medium text-gray-700">
+          <span className="block text-sm font-medium text-gray-700">
             System Prompt <span className="text-red-500">*</span>
-          </label>
+          </span>
           <div className="flex gap-2">
             {PROMPT_TEMPLATES.map((template) => (
               <button
@@ -181,19 +182,17 @@ export function StepPersonality({
             ))}
           </div>
         </div>
-        <textarea
+        <TextBox
+          ariaLabel="System Prompt"
           id="systemPrompt"
           value={systemPrompt}
-          onChange={(e) => onChange({ systemPrompt: e.target.value })}
+          onValueChange={(next) => onChange({ systemPrompt: next })}
           placeholder="Define your bot's expertise, personality, and guidelines for how it should respond..."
           rows={12}
-          className="block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 font-mono text-sm"
           maxLength={10000}
+          required
+          hint={`Minimum 50 characters required · ${systemPrompt.length}/10,000`}
         />
-        <div className="mt-1 flex justify-between text-xs text-gray-500">
-          <span>Minimum 50 characters required</span>
-          <span>{systemPrompt.length}/10,000</span>
-        </div>
       </div>
     </div>
   );

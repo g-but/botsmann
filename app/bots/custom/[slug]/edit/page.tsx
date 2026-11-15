@@ -14,6 +14,7 @@ import { botToasts } from '@/lib/toast';
 import { PageLoading } from '@/components/shared/LoadingSpinner';
 import { ACCENT_COLOR_OPTIONS } from '@/lib/config/colors';
 import type { CustomBot } from '@/types/custom-bot';
+import { TextBox } from '@/components/forms/TextBox';
 
 export default function EditBotPage() {
   const params = useParams();
@@ -149,24 +150,22 @@ export default function EditBotPage() {
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 space-y-6">
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Bot Name</label>
-            <input
-              type="text"
+            <TextBox
+              label="Bot Name"
+              multiline={false}
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              onValueChange={setTitle}
               placeholder="My Awesome Bot"
             />
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
-            <textarea
+            <TextBox
+              label="Description"
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onValueChange={setDescription}
               rows={2}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               placeholder="A brief description of what your bot does"
             />
           </div>
@@ -204,27 +203,23 @@ export default function EditBotPage() {
 
           {/* System Prompt */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">System Prompt</label>
-            <textarea
+            <TextBox
+              label="System Prompt"
               value={systemPrompt}
-              onChange={(e) => setSystemPrompt(e.target.value)}
+              onValueChange={setSystemPrompt}
               rows={4}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
               placeholder="You are a helpful assistant that..."
+              hint="Define your bot's personality and behavior"
             />
-            <p className="text-xs text-gray-500 mt-1">
-              Define your bot&apos;s personality and behavior
-            </p>
           </div>
 
           {/* Greeting */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Greeting Message</label>
-            <textarea
+            <TextBox
+              label="Greeting Message"
               value={greeting}
-              onChange={(e) => setGreeting(e.target.value)}
+              onValueChange={setGreeting}
               rows={2}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               placeholder="Hello! How can I help you today?"
             />
           </div>
