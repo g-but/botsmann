@@ -8,8 +8,6 @@ name: CI
 
 on:
   workflow_dispatch: {}
-  push:
-    branches: [main]
   pull_request:
 
 # On a branch the newest push is the only one that matters, so cancel the rest.
