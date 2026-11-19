@@ -2,6 +2,7 @@
 
 import { type FC, useState } from 'react';
 import { type BotTemplate } from '@/lib/bot-templates';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface NameStepProps {
   template: BotTemplate;
@@ -77,16 +78,18 @@ export const NameStep: FC<NameStepProps> = ({ template, onSubmit, onBack }) => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Name Input */}
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-            Name <span className="text-red-500">*</span>
-          </label>
-          <input
+          <TextBox
+            label={
+              <>
+                Name <span className="text-red-500">*</span>
+              </>
+            }
+            multiline={false}
             id="name"
-            type="text"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onValueChange={setName}
             placeholder={getPlaceholder()}
-            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 text-lg transition-colors"
+            required
             autoFocus
           />
         </div>
@@ -94,16 +97,18 @@ export const NameStep: FC<NameStepProps> = ({ template, onSubmit, onBack }) => {
         {/* Relationship (if required) */}
         {needsRelationship && (
           <div>
-            <label htmlFor="relationship" className="block text-sm font-medium text-gray-700 mb-2">
-              Relationship <span className="text-red-500">*</span>
-            </label>
-            <input
+            <TextBox
+              label={
+                <>
+                  Relationship <span className="text-red-500">*</span>
+                </>
+              }
+              multiline={false}
               id="relationship"
-              type="text"
               value={relationship}
-              onChange={(e) => setRelationship(e.target.value)}
+              onValueChange={setRelationship}
               placeholder="e.g., my brother, my best friend, my mentor"
-              className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 text-lg transition-colors"
+              required
             />
           </div>
         )}
@@ -128,16 +133,14 @@ export const NameStep: FC<NameStepProps> = ({ template, onSubmit, onBack }) => {
 
           {showOptional && (
             <div className="mt-4">
-              <textarea
+              <TextBox
+                label="Memories or details"
                 value={additionalContext}
-                onChange={(e) => setAdditionalContext(e.target.value)}
+                onValueChange={setAdditionalContext}
                 placeholder={getContextPlaceholder()}
                 rows={4}
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-500 focus:ring-0 text-lg transition-colors resize-none"
+                hint="The more details you add, the more personalized the experience."
               />
-              <p className="text-sm text-gray-500 mt-2">
-                The more details you add, the more personalized the experience.
-              </p>
             </div>
           )}
         </div>

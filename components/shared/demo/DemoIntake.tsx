@@ -3,6 +3,7 @@
 import { useState, type FC, type FormEvent } from 'react';
 import type { IntakeQuestion, IntakeResponses } from '@/lib/demo/types';
 import { BRAND_BUTTON, BRAND_FOCUS_RING, BRAND_CHECKBOX } from '@/lib/config/colors';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface DemoIntakeProps {
   questions: IntakeQuestion[];
@@ -50,25 +51,25 @@ export const DemoIntake: FC<DemoIntakeProps> = ({
     switch (question.type) {
       case 'text':
         return (
-          <input
-            type="text"
+          <TextBox
+            multiline={false}
             id={question.id}
             value={typeof value === 'string' ? value : ''}
-            onChange={(e) => onUpdate(question.id, e.target.value)}
+            onValueChange={(next) => onUpdate(question.id, next)}
             placeholder={question.placeholder}
-            className={`w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 ${focusClass} focus:outline-none focus:ring-1`}
+            required={question.required}
           />
         );
 
       case 'textarea':
         return (
-          <textarea
+          <TextBox
             id={question.id}
             value={typeof value === 'string' ? value : ''}
-            onChange={(e) => onUpdate(question.id, e.target.value)}
+            onValueChange={(next) => onUpdate(question.id, next)}
             placeholder={question.placeholder}
             rows={3}
-            className={`w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 ${focusClass} focus:outline-none focus:ring-1 resize-none`}
+            required={question.required}
           />
         );
 

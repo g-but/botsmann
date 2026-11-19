@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface FormData {
   name: string;
@@ -150,19 +151,16 @@ export default function ConsultationForm() {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700">
-            How would you like to collaborate?
-          </label>
-          <textarea
+          <TextBox
             {...register('message', {
               required: 'Please tell us how you would like to collaborate',
             })}
+            label="How would you like to collaborate?"
             rows={4}
             id="message"
             placeholder="Describe your interests and how you'd like to contribute..."
-            className="mt-1 block w-full rounded-md border-gray-200 bg-white px-3 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-action sm:text-sm"
+            error={errors.message?.message}
           />
-          {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
         </div>
 
         {submitError && (
