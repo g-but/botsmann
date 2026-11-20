@@ -9,6 +9,7 @@
 
 import { useState } from 'react';
 import type { KnowledgeChunkDraft } from '@/lib/hooks/useBotBuilder';
+import { TextBox } from '@/components/forms/TextBox';
 
 interface StepKnowledgeProps {
   chunks: KnowledgeChunkDraft[];
@@ -83,36 +84,33 @@ export function StepKnowledge({ chunks, onAdd, onRemove, onUpdate }: StepKnowled
       {isAdding ? (
         <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 space-y-4">
           <div>
-            <label htmlFor="topic" className="block text-sm font-medium text-gray-700">
-              Topic
-            </label>
-            <input
-              type="text"
+            <TextBox
+              label="Topic"
+              multiline={false}
               id="topic"
               value={formData.topic}
-              onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
+              onValueChange={(topic) => setFormData({ ...formData, topic })}
               placeholder="e.g., Compensation Policy, Interview Process"
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-blue-500"
               maxLength={200}
             />
           </div>
 
           <div>
-            <label htmlFor="content" className="block text-sm font-medium text-gray-700">
-              Content <span className="text-red-500">*</span>
-            </label>
-            <textarea
+            <TextBox
+              label={
+                <>
+                  Content <span className="text-red-500">*</span>
+                </>
+              }
               id="content"
               value={formData.content}
-              onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+              onValueChange={(content) => setFormData({ ...formData, content })}
               placeholder="Enter the knowledge content. This could be a policy, procedure, FAQ answer, or any information your bot should know..."
               rows={6}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-blue-500"
               maxLength={10000}
+              required
+              hint={`${formData.content.length}/10,000 characters`}
             />
-            <p className="mt-1 text-xs text-gray-500">
-              {formData.content.length}/10,000 characters
-            </p>
           </div>
 
           <div>

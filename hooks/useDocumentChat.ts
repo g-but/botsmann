@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, type FormEvent } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { conversationToasts } from '@/lib/toast';
 import type { Conversation, ConversationMessage, MessageSource } from '@/types/conversation';
 
@@ -15,16 +15,9 @@ interface UseDocumentChatOptions {
 
 export const useDocumentChat = ({ selectedDocId }: UseDocumentChatOptions) => {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [conversationRefreshTrigger, setConversationRefreshTrigger] = useState(0);
-  const chatEndRef = useRef<HTMLDivElement>(null);
-
-  // Scroll to bottom of chat
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [chatMessages]);
 
   // Load conversation messages when active conversation changes
   useEffect(() => {
@@ -97,12 +90,9 @@ export const useDocumentChat = ({ selectedDocId }: UseDocumentChatOptions) => {
     }
   };
 
-  const handleChat = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!chatInput.trim() || chatLoading) return;
-
-    const message = chatInput.trim();
-    setChatInput('');
+  const handleChat = async (text: string) => {
+    const message = text.trim();
+    if (!message || chatLoading) return;
 
     // Create new conversation if needed
     let convId = activeConversationId;
@@ -135,10 +125,12 @@ export const useDocumentChat = ({ selectedDocId }: UseDocumentChatOptions) => {
       const data = await response.json();
 
       if (data.success) {
+        // jsonSuccess wraps the answer in `data`.
+        const result = data.data ?? data;
         const assistantMessage: ChatMessage = {
           role: 'assistant',
-          content: data.response,
-          sources: data.sources,
+          content: result.response,
+          sources: result.sources,
         };
         setChatMessages((prev) => [...prev, assistantMessage]);
 
@@ -177,10 +169,7 @@ export const useDocumentChat = ({ selectedDocId }: UseDocumentChatOptions) => {
 
   return {
     chatMessages,
-    chatInput,
-    setChatInput,
     chatLoading,
-    chatEndRef,
     activeConversationId,
     conversationRefreshTrigger,
     handleChat,
