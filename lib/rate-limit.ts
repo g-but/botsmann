@@ -45,6 +45,8 @@ export const RATE_LIMITS = {
   'demo-doc-chat': { max: 15, windowSeconds: 60 },
   'demo-pdf-parse': { max: 10, windowSeconds: 60 },
   'custom-bot-chat': { max: 15, windowSeconds: 60 },
+  // Dictation: one request per take the person records and confirms.
+  transcribe: { max: 20, windowSeconds: 60 },
 
   // Auth — strict, because every attempt is a guess at somebody's password.
   auth: { max: 5, windowSeconds: 60 },

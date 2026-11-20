@@ -8,6 +8,7 @@ import {
   type ChatMessageData,
   type FooterInfo,
 } from '@bitbaum/chatkit/react';
+import { VOICE } from '@/components/forms/TextBox';
 
 /** A source an answer was drawn from, shown under that answer. */
 export interface ChatSourceItem {
@@ -117,6 +118,7 @@ export const EmbeddedChat = ({
           onStop={onStop}
           sendBlockedReason={sendBlockedReason ?? null}
           density="compact"
+          voice={VOICE}
         />
       </div>
     </div>
